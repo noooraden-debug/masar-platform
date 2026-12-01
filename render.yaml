@@ -1,0 +1,31 @@
+# ============================================================
+#  Render Blueprint — نشر خادم «مسار البكالوريا» بضغطة واحدة
+# ------------------------------------------------------------
+#  الاستخدام: في Render ← New ← Blueprint ← اختر المستودع ← Apply
+#  سيطلب منك قيمة السرّين (Sync: false ⇒ تُملأ عند النشر):
+#     MASAR_TURSO_TOKEN   = رمز قاعدة Turso
+#     MASAR_SRV_PRIV_JWK  = مفتاح هوية الخادم (من server.priv.jwk)
+#  ⚠ لا تضع هذين السرّين في المستودع ولا في الكود.
+# ============================================================
+services:
+  - type: web
+    name: masar
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MASAR_TURSO_URL
+        value: libsql://masar-ennor.aws-ap-northeast-1.turso.io
+      - key: MASAR_TURSO_ORG
+        value: ennor
+      - key: MASAR_TURSO_GROUP
+        value: default
+      - key: MASAR_TURSO_TOKEN
+        sync: false
+      - key: MASAR_SRV_PRIV_JWK
+        sync: false
